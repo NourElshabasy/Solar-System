@@ -177,6 +177,17 @@
           </div>
         </div>
         <div class="weight-calculator">
+          <button id="mars-rover-button" type="button">
+            Find a Mars rover
+          </button>
+          <div
+            id="mars-rover-output"
+            class="weight-results"
+          >
+            Discover where a rover has explored.
+          </div>
+        </div>
+        <div class="weight-calculator">
           <label for="weight-input">Enter your weight</label>
           <input
             id="weight-input"
@@ -241,6 +252,22 @@
       document
         .getElementById("calculate-weight")
         .addEventListener("click", calculateWeightOnPlanet);
+    </script>
+    <script>
+      const marsRoverSites = [
+        "Perseverance is exploring Jezero Crater.",
+        "Curiosity is exploring Gale Crater.",
+        "Opportunity explored Meridiani Planum.",
+      ];
+
+      document
+        .getElementById("mars-rover-button")
+        .addEventListener("click", () => {
+          const randomSite =
+            marsRoverSites[Math.floor(Math.random() * marsRoverSites.length)];
+          document.getElementById("mars-rover-output").textContent =
+            randomSite;
+        });
     </script>
   </body>
 </html>

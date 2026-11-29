@@ -186,6 +186,17 @@
           </div>
         </div>
         <div class="weight-calculator">
+          <button id="jupiter-storm-button" type="button">
+            Explore Jupiter's storms
+          </button>
+          <div
+            id="jupiter-storm-output"
+            class="weight-results"
+          >
+            Learn about storms on the largest planet.
+          </div>
+        </div>
+        <div class="weight-calculator">
           <label for="weight-input">Enter your weight</label>
           <input
             id="weight-input"
@@ -250,6 +261,23 @@
       document
         .getElementById("calculate-weight")
         .addEventListener("click", calculateWeightOnPlanet);
+    </script>
+    <script>
+      const jupiterStormFacts = [
+        "The Great Red Spot is a giant storm that has raged for centuries.",
+        "Jupiter's cloud bands contain powerful jet streams.",
+        "Some storms on Jupiter merge and change size over time.",
+      ];
+      let jupiterStormIndex = -1;
+
+      document
+        .getElementById("jupiter-storm-button")
+        .addEventListener("click", () => {
+          jupiterStormIndex =
+            (jupiterStormIndex + 1) % jupiterStormFacts.length;
+          document.getElementById("jupiter-storm-output").textContent =
+            jupiterStormFacts[jupiterStormIndex];
+        });
     </script>
   </body>
 </html>

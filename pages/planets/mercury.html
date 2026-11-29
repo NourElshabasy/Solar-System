@@ -177,6 +177,23 @@
           </div>
         </div>
         <div class="weight-calculator">
+          <label for="mercury-age-input">Your age in Earth years</label>
+          <input
+            id="mercury-age-input"
+            type="number"
+            min="0"
+            step="1"
+            placeholder="e.g. 20"
+          />
+          <button id="mercury-age-button" type="button">
+            Convert to Mercury years
+          </button>
+          <div
+            id="mercury-age-output"
+            class="weight-results"
+          ></div>
+        </div>
+        <div class="weight-calculator">
           <label for="weight-input">Enter your weight</label>
           <input
             id="weight-input"
@@ -241,6 +258,27 @@
       document
         .getElementById("calculate-weight")
         .addEventListener("click", calculateWeightOnPlanet);
+    </script>
+    <script>
+      document
+        .getElementById("mercury-age-button")
+        .addEventListener("click", () => {
+          const ageInput = document.getElementById("mercury-age-input");
+          const output = document.getElementById("mercury-age-output");
+          const earthYears = Number(ageInput.value);
+
+          if (
+            ageInput.value.trim() === "" ||
+            !Number.isFinite(earthYears) ||
+            earthYears < 0
+          ) {
+            output.textContent = "Enter a valid age in Earth years.";
+            return;
+          }
+
+          const mercuryYears = (earthYears * 365.25) / 88;
+          output.textContent = `You are about ${mercuryYears.toFixed(1)} Mercury years old.`;
+        });
     </script>
   </body>
 </html>

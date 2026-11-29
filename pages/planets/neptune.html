@@ -132,6 +132,14 @@
         font-size: 0.75rem;
         text-transform: uppercase;
       }
+      @keyframes neptune-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .neptune-spinning {
+        animation: neptune-spin 8s linear infinite;
+      }
     </style>
   </head>
   <body>
@@ -174,6 +182,17 @@
           </div>
           <div class="stat">
             <span class="stat-label">Moons</span><span>16</span>
+          </div>
+        </div>
+        <div class="weight-calculator">
+          <button id="neptune-spin-button" type="button">
+            Start Neptune's rotation
+          </button>
+          <div
+            id="neptune-spin-output"
+            class="weight-results"
+          >
+            See a simple animation of Neptune rotating.
           </div>
         </div>
         <div class="weight-calculator">
@@ -241,6 +260,21 @@
       document
         .getElementById("calculate-weight")
         .addEventListener("click", calculateWeightOnPlanet);
+    </script>
+    <script>
+      const neptuneImage = document.querySelector(".planet-image");
+      const neptuneSpinButton = document.getElementById("neptune-spin-button");
+      const neptuneSpinOutput = document.getElementById("neptune-spin-output");
+
+      neptuneSpinButton.addEventListener("click", () => {
+        const isSpinning = neptuneImage.classList.toggle("neptune-spinning");
+        neptuneSpinButton.textContent = isSpinning
+          ? "Stop Neptune's rotation"
+          : "Start Neptune's rotation";
+        neptuneSpinOutput.textContent = isSpinning
+          ? "Neptune is rotating in this animation."
+          : "See a simple animation of Neptune rotating.";
+      });
     </script>
   </body>
 </html>

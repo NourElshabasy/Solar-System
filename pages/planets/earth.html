@@ -132,6 +132,9 @@
         font-size: 0.75rem;
         text-transform: uppercase;
       }
+      .earth-night-view {
+        filter: brightness(0.55) hue-rotate(190deg);
+      }
       @media (max-width: 700px) {
         .page-content {
           grid-template-columns: 1fr;
@@ -182,6 +185,14 @@
           </div>
           <div class="stat">
             <span class="stat-label">Moons</span><span>1</span>
+          </div>
+        </div>
+        <div class="weight-calculator">
+          <button id="earth-view-button" type="button">
+            Switch to night view
+          </button>
+          <div id="earth-view-output" class="weight-results">
+            Explore a simulated day and night view of Earth.
           </div>
         </div>
         <div class="weight-calculator">
@@ -249,6 +260,21 @@
       document
         .getElementById("calculate-weight")
         .addEventListener("click", calculateWeightOnPlanet);
+    </script>
+    <script>
+      const earthImage = document.querySelector(".planet-image");
+      const earthViewButton = document.getElementById("earth-view-button");
+      const earthViewOutput = document.getElementById("earth-view-output");
+
+      earthViewButton.addEventListener("click", () => {
+        const isNightView = earthImage.classList.toggle("earth-night-view");
+        earthViewButton.textContent = isNightView
+          ? "Switch to day view"
+          : "Switch to night view";
+        earthViewOutput.textContent = isNightView
+          ? "Night view is on. The image is darkened to show Earth's night side."
+          : "Day view is on. Explore a simulated day and night view of Earth.";
+      });
     </script>
   </body>
 </html>

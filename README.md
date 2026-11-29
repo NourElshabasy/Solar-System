@@ -63,18 +63,19 @@ Use this checklist to track your progress against the official project rubric.
 
 ## 3. JavaScript Interactivity — 20 Points
 
-- [ ] Homepage has a working JavaScript feature.
-- [ ] Sun page has a working JavaScript feature.
-- [ ] Moon page has a working JavaScript feature.
-- [ ] Earth page has a working JavaScript feature.
-- [ ] Mercury page has a working JavaScript feature.
-- [ ] Venus page has a working JavaScript feature.
-- [ ] Mars page has a working JavaScript feature.
-- [ ] Jupiter page has a working JavaScript feature.
-- [ ] Saturn page has a working JavaScript feature.
-- [ ] Uranus page has a working JavaScript feature.
-- [ ] Each page uses a different or sufficiently varied JavaScript feature.
-- [ ] All buttons and interactive elements work as intended.
+- [x] Homepage has a working JavaScript feature.
+- [x] Sun page has a working JavaScript feature.
+- [x] Moon page has a working JavaScript feature.
+- [x] Earth page has a working JavaScript feature.
+- [x] Mercury page has a working JavaScript feature.
+- [x] Venus page has a working JavaScript feature.
+- [x] Mars page has a working JavaScript feature.
+- [x] Jupiter page has a working JavaScript feature.
+- [x] Saturn page has a working JavaScript feature.
+- [x] Uranus page has a working JavaScript feature.
+- [x] Neptune page has a working JavaScript feature.
+- [x] Each page uses a different or sufficiently varied JavaScript feature.
+- [x] All buttons and interactive elements work as intended.
 
 ## 4. Planet-Themed Styling — 15 Points
 

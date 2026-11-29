@@ -40,6 +40,7 @@
       .planet-image {
         max-width: 100%;
         animation: pulse 3s ease-in-out infinite;
+        rotate: var(--ring-view-angle, 0deg);
       }
 
       /*  continuous pulse  */
@@ -177,6 +178,22 @@
           </div>
         </div>
         <div class="weight-calculator">
+          <label for="saturn-ring-angle">Preview Saturn at a different angle</label>
+          <input
+            id="saturn-ring-angle"
+            type="range"
+            min="0"
+            max="30"
+            value="10"
+          />
+          <div
+            id="saturn-ring-output"
+            class="weight-results"
+          >
+            Image angle: 10°
+          </div>
+        </div>
+        <div class="weight-calculator">
           <label for="weight-input">Enter your weight</label>
           <input
             id="weight-input"
@@ -241,6 +258,19 @@
       document
         .getElementById("calculate-weight")
         .addEventListener("click", calculateWeightOnPlanet);
+    </script>
+    <script>
+      const saturnRingAngle = document.getElementById("saturn-ring-angle");
+      const saturnRingOutput = document.getElementById("saturn-ring-output");
+      const saturnImage = document.querySelector(".planet-image");
+
+      saturnRingAngle.addEventListener("input", () => {
+        saturnImage.style.setProperty(
+          "--ring-view-angle",
+          `${saturnRingAngle.value}deg`,
+        );
+        saturnRingOutput.textContent = `Image angle: ${saturnRingAngle.value}°`;
+      });
     </script>
   </body>
 </html>

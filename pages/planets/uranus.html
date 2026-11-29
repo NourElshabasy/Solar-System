@@ -177,6 +177,13 @@
           </div>
         </div>
         <div class="weight-calculator">
+          <label for="uranus-tilt">Explore Uranus's axial tilt</label>
+          <input id="uranus-tilt" type="range" min="0" max="98" value="98" />
+          <div id="uranus-tilt-output" class="weight-results">
+            Axial tilt: 98°
+          </div>
+        </div>
+        <div class="weight-calculator">
           <label for="weight-input">Enter your weight</label>
           <input
             id="weight-input"
@@ -249,6 +256,14 @@
       document
         .getElementById("calculate-weight")
         .addEventListener("click", calculateWeightOnPlanet);
+    </script>
+    <script>
+      const uranusTilt = document.getElementById("uranus-tilt");
+      const uranusTiltOutput = document.getElementById("uranus-tilt-output");
+
+      uranusTilt.addEventListener("input", () => {
+        uranusTiltOutput.textContent = `Axial tilt: ${uranusTilt.value}°`;
+      });
     </script>
   </body>
 </html>
