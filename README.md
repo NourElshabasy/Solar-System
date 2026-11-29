@@ -114,7 +114,7 @@ git clone https://github.com/NourElshabasy/Solar-System.git
 
 # 🎥 Project Video
 
-**Video Walkthrough:** [Add video link here]
+**Video Walkthrough:** https://drive.google.com/file/d/1gCJJnwjfSXJiVm7JUQ8IpM-_GLuqBAh4/view?usp=sharing
 
 ---
 
